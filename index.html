@@ -236,6 +236,21 @@
   .x { border: 1px solid var(--line); background: #fff; border-radius: 6px; color: var(--sub); min-width: 30px; padding: 4px 6px; }
   .ref-row { display: grid; grid-template-columns: 1fr 160px 36px; gap: 8px; margin-top: 8px; max-width: 520px; }
 
+  /* 담당자별 보기 */
+  .seg { display: inline-flex; background: var(--track); border-radius: 10px; padding: 3px; margin-bottom: 12px; }
+  .seg button { border: 0; background: none; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--sub); }
+  .seg button.on { background: #fff; color: var(--blue); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .owner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .owner-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+  .owner-head { display: flex; justify-content: space-between; align-items: center; font-size: 16px; margin-bottom: 10px; }
+  .owner-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--blue-bg); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; }
+  .owner-stats span { display: block; font-size: 12px; color: var(--sub); }
+  .owner-stats b { font-size: 14px; }
+  .owner-deal { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--track); }
+  .owner-deal:last-of-type { border-bottom: 0; }
+  .od-right { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  .owner-card .more { margin-top: 8px; width: 100%; }
+
   /* 입력 폼 (딜, 회의록) */
   .form { display: none; margin-bottom: 16px; border-color: var(--blue); }
   .form h2 { margin-bottom: 12px; }
@@ -325,6 +340,7 @@
     .deal-amt { text-align: left; }
     .doc-row { grid-template-columns: 1fr 1fr; }
     .doc-check { grid-column: 1 / -1; }
+    .owner-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -447,6 +463,10 @@
       </div>
     </form>
     <datalist id="owner-list"></datalist>
+    <div class="seg" id="deal-mode">
+      <button class="on" type="button" data-dmode="list">딜 목록</button>
+      <button type="button" data-dmode="owner">담당자별 보기</button>
+    </div>
     <div class="box">
       <div class="toolbar">
         <button class="chip on" type="button" data-df="open">진행 중</button>
@@ -460,6 +480,7 @@
       </div>
       <div class="stat-line" id="deal-stats"></div>
       <div id="deal-list"></div>
+      <div id="owner-board" style="display:none"></div>
     </div>
   </div>
 
@@ -1174,15 +1195,27 @@
     const minV = Math.min(0, ...all);
     const bottom = minV < 0 ? -niceMax(-minV * 1.05) : 0;
 
-    const W = 600, H = 300, padL = 54, padR = 14, padT = 22, padB = 34;
-    const innerW = W - padL - padR, innerH = H - padT - padB;
+    // 가로축 글자: 다 들어가면 모두 가로로, 좁으면 비스듬히, 아주 많으면 일정 간격으로
+    const W = 600, padL = 54, padR = 14, padT = 22;
+    const innerW = W - padL - padR;
+    const slotPx = innerW / n;
+    const lbText = labels.map(lb => String(lb == null ? '' : lb));
+    const textW = t => Array.from(t).reduce((w, ch) => w + (/[ -~]/.test(ch) ? 0.6 : 1), 0);
+    const fs = n > 12 ? 11 : 12;
+    const longest = Math.max(...lbText.map(textW)) * fs;
+    const labelMode = longest <= slotPx - 4 ? 'flat' : n <= 24 ? 'tilt' : 'step';
+    const shown = lbText.map(t => t.length > 10 ? t.slice(0, 9) + '…' : t);
+    const tiltH = labelMode === 'tilt' ? Math.min(Math.max(...shown.map(textW)) * fs * 0.7, 70) : 0;
+    const padB = labelMode === 'tilt' ? 18 + tiltH : 34;
+    const H = 266 + padB;
+    const innerH = H - padT - padB;
     const y = v => padT + innerH - ((v - bottom) / (top - bottom)) * innerH;
     const slot = innerW / n;
     const bars = series.filter(s => s.kind === 'bar');
     const groupW = Math.min(slot * 0.7, 30 * Math.max(bars.length, 1) + 18);
     const barW = bars.length ? groupW / bars.length : 0;
     const cx = i => padL + slot * i + slot / 2;
-    const step = Math.max(1, Math.ceil(n / Math.floor(innerW / 46)));
+    const step = labelMode === 'step' ? Math.ceil(n / Math.floor(innerW / (longest + 8))) : 1;
 
     let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(opts.title || '그래프') + '">';
     for (let i = 0; i <= 4; i++) {
@@ -1235,11 +1268,14 @@
         + '<text x="' + (padL + 6) + '" y="' + (yy - 5) + '" text-anchor="start" font-size="11" font-weight="600" fill="#dc2626">' + escapeHtml((r.name || '기준') + ' ' + shortNum(v)) + '</text>';
     });
     // x축 글자
-    labels.forEach((lb, i) => {
-      if (i % step !== 0 && i !== n - 1) return;
+    shown.forEach((t, i) => {
+      if (labelMode === 'step' && (n - 1 - i) % step !== 0) return;
       const strong = opts.highlightLast && i === n - 1;
-      const t = String(lb).length > 8 ? String(lb).slice(0, 7) + '…' : String(lb);
-      s += '<text x="' + cx(i) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="' + (strong ? '#111827' : '#6b7280') + '" font-weight="' + (strong ? 700 : 400) + '">' + escapeHtml(t) + '</text>';
+      const attrs = 'font-size="' + fs + '" fill="' + (strong ? '#111827' : '#6b7280') + '" font-weight="' + (strong ? 700 : 400) + '"';
+      const ly = padT + innerH + 16;
+      s += labelMode === 'tilt'
+        ? '<text x="' + cx(i) + '" y="' + ly + '" text-anchor="end" transform="rotate(-40 ' + cx(i) + ' ' + ly + ')" ' + attrs + '><title>' + escapeHtml(lbText[i]) + '</title>' + escapeHtml(t) + '</text>'
+        : '<text x="' + cx(i) + '" y="' + (H - 12) + '" text-anchor="middle" ' + attrs + '><title>' + escapeHtml(lbText[i]) + '</title>' + escapeHtml(t) + '</text>';
     });
     s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + zero + '" y2="' + zero + '" stroke="#d1d5db"/></svg>';
 
@@ -1881,7 +1917,63 @@
       : '';
     $('deal-list').innerHTML = list.length ? list.map(dealHtml).join('')
       : '<div class="empty">' + (data.deals.length ? '조건에 맞는 딜이 없어요' : '아직 등록된 딜이 없어요' + (canEdit() ? '. "+ 딜 추가"를 눌러 보세요.' : '')) + '</div>';
+    renderOwnerBoard();
   }
+
+  // ── 담당자별 보기: 사람마다 숫자 요약 + 주요 딜 ──
+  let dealMode = 'list';
+  function renderOwnerBoard() {
+    const owner = dealMode === 'owner';
+    $('deal-list').style.display = owner ? 'none' : '';
+    $('deal-stats').style.display = owner ? 'none' : '';
+    $('deal-owner-filter').style.display = owner ? 'none' : '';
+    $('owner-board').style.display = owner ? '' : 'none';
+    document.querySelectorAll('[data-dmode]').forEach(b => b.classList.toggle('on', b.dataset.dmode === dealMode));
+    if (!owner) return;
+
+    const ym = todayStr().slice(0, 7);
+    const keyOf = d => (d.owner || '').trim() || '담당자 미지정';
+    const names = Array.from(new Set(data.deals.map(keyOf)));
+    if (!names.length) { $('owner-board').innerHTML = '<div class="empty">아직 등록된 딜이 없어요</div>'; return; }
+    const stageSel = $('deal-stage-filter').value;
+    const pass = d => (dealFilter === 'open' ? isOpen(d) : dealFilter === 'won' ? isWon(d) : dealFilter === 'lost' ? isLost(d) : true)
+      && (!stageSel || stageOf(d) === stageSel);
+    const cards = names.map(nm => {
+      const mine = data.deals.filter(d => keyOf(d) === nm);
+      const open = mine.filter(isOpen);
+      const wonM = mine.filter(d => isWon(d) && (localDate(d.won_at) || d.expected_date || localDate(d.updated_at) || '').slice(0, 7) === ym);
+      const late = open.filter(isLate);
+      const todo = data.actions.filter(a => !a.done && (a.owner || '').trim() === nm);
+      const shown = mine.filter(pass).sort((a, b) => num(b.amount) - num(a.amount));
+      return { nm, open, wonM, late, todo, shown, pipe: sum(open, d => num(d.amount)) };
+    }).sort((a, b) => b.pipe - a.pipe);
+
+    $('owner-board').innerHTML = '<div class="owner-grid">' + cards.map(c =>
+      '<div class="owner-card"><div class="owner-head"><b>' + escapeHtml(c.nm) + '</b>'
+      + (c.late.length ? '<span class="badge red">지연 ' + c.late.length + '건</span>' : '') + '</div>'
+      + '<div class="owner-stats">'
+      + '<div><span>진행 중</span><b>' + c.open.length + '건 · ' + won(c.pipe) + '</b></div>'
+      + '<div><span>확률 반영</span><b>' + won(sum(c.open, weighted)) + '</b></div>'
+      + '<div><span>이번 달 수주</span><b>' + (c.wonM.length ? c.wonM.length + '건 · ' + won(sum(c.wonM, d => num(d.amount))) : '-') + '</b></div>'
+      + '<div><span>회의에서 맡은 남은 할 일</span><b>' + c.todo.length + '건</b></div></div>'
+      + (c.shown.length ? c.shown.slice(0, 5).map(d =>
+          '<div class="owner-deal"><div><div class="sm">' + escapeHtml(d.title) + '</div>'
+          + '<div class="ss">' + [d.customer, stageOf(d), d.expected_date ? shortDate(d.expected_date) : ''].filter(Boolean).map(escapeHtml).join(' · ') + '</div></div>'
+          + '<div class="od-right">' + (isLate(d) ? '<span class="badge red">지연</span>' : '') + '<b>' + won(d.amount) + '</b>'
+          + (canEdit() ? '<button class="btn-line" type="button" data-edit-deal="' + d.id + '">수정</button>' : '') + '</div></div>').join('')
+        : '<div class="ss" style="padding:8px 0">이 조건에 맞는 딜이 없어요</div>')
+      + (c.shown.length > 5 ? '<button class="btn-line more" type="button" data-owner-more="' + escapeHtml(c.nm) + '">' + (c.shown.length - 5) + '건 더 보기</button>' : '')
+      + '</div>').join('') + '</div>';
+  }
+  document.querySelectorAll('[data-dmode]').forEach(b => b.addEventListener('click', () => { dealMode = b.dataset.dmode; renderDeals(); }));
+  $('owner-board').addEventListener('click', e => {
+    const m = e.target.closest('[data-owner-more]');
+    if (!m) return;
+    dealMode = 'list';
+    renderDeals();
+    $('deal-owner-filter').value = m.dataset.ownerMore;
+    renderDeals();
+  });
 
   function openDealForm(d) {
     editingDeal = d ? d.id : null;
