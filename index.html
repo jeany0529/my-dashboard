@@ -208,7 +208,11 @@
 
   /* 차트 */
   .chart-legend { margin: 8px 0 0; flex-wrap: wrap; }
-  #cf-preview { max-width: 640px; }
+  .chart-col { display: grid; gap: 16px; }
+  .chart-stats { display: flex; flex-direction: column; gap: 4px; margin: -6px 0 12px; }
+  .cs { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--sub); align-items: baseline; }
+  .cs b { color: var(--text); font-size: 13px; min-width: 60px; }
+  .cs em { font-style: normal; color: var(--text); font-weight: 600; }
   .legend i.ln { height: 0; border-top: 2.5px solid; border-radius: 0; width: 16px; }
   .legend i.ref { height: 0; border-top: 2px dashed #dc2626; border-radius: 0; }
   #dash-charts .grid, #chart-list .grid { margin-bottom: 16px; }
@@ -250,6 +254,71 @@
   .owner-deal:last-of-type { border-bottom: 0; }
   .od-right { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
   .owner-card .more { margin-top: 8px; width: 100%; }
+
+  /* 분석·보고 */
+  .rp-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; padding: 14px 16px; }
+  .rp-bar .seg { margin: 0; }
+  .rp-bar .grow { flex: 1; }
+  .rp-sel { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--sub); }
+  .rp-sel select { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; background: #fff; color: var(--text); }
+  .rp-kpis { grid-template-columns: repeat(3, 1fr); margin: 0 0 16px; }
+  .kpi-v { word-break: keep-all; }
+  .rp-sec { margin-bottom: 16px; }
+  .rp-insight { list-style: none; margin: -6px 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; }
+  .rp-insight li { font-size: 14px; padding: 3px 0 3px 14px; position: relative; line-height: 1.5; }
+  .rp-insight li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
+  .rp-insight li.none { color: var(--sub); }
+  .tbl-wrap { overflow-x: auto; }
+  .rtbl { border-collapse: collapse; width: 100%; font-size: 14px; white-space: nowrap; }
+  .rtbl th { color: var(--sub); font-size: 12px; font-weight: 600; text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .rtbl td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--track); }
+  .rtbl .l { text-align: left; }
+  .rtbl tr.cur td { background: var(--blue-bg); font-weight: 700; }
+  .rtbl td.neg, .pt td.neg { color: var(--red); }
+  .rp-doc { margin-bottom: 16px; border-color: var(--blue); }
+  .rp-s em { font-style: normal; color: var(--blue); font-weight: 500; margin-left: 4px; }
+  .rp-s textarea { min-height: 90px; }
+  #rp-sections { display: grid; gap: 12px; margin-top: 12px; }
+  .rp-paper { background: var(--track); border-radius: 12px; padding: 20px; overflow-x: auto; }
+  .rp-paper .pd { background: #fff; max-width: 760px; margin: 0 auto; padding: 36px 40px; box-shadow: 0 1px 6px rgba(0,0,0,.08); border-radius: 4px; }
+  .rs-row { display: grid; grid-template-columns: 28px 1fr 36px 36px; gap: 8px; align-items: center; margin-bottom: 8px; max-width: 520px; }
+  .rs-row input[data-rs-title] { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; }
+  .x:disabled { opacity: .35; cursor: default; }
+  #rp-settings .sure, .rp-bar .btn.sure { background: var(--red); }
+  #rp-regen.sure { border-color: var(--red); color: var(--red); }
+
+  /* 보고서 문서 (화면 미리보기 + 인쇄 공통 양식) */
+  .pd { color: #111827; font-size: 13px; line-height: 1.65; }
+  .pd-head { border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 8px; }
+  .pd-team { font-size: 12px; color: #6b7280; font-weight: 600; }
+  .pd h1 { font-size: 22px; margin: 2px 0 12px; }
+  .pd-meta { border-collapse: collapse; width: 100%; font-size: 12px; }
+  .pd-meta th { background: #f3f4f6; font-weight: 600; padding: 5px 8px; border: 1px solid #d1d5db; width: 64px; text-align: left; }
+  .pd-meta td { padding: 5px 8px; border: 1px solid #d1d5db; }
+  .pd h2 { font-size: 15px; margin: 20px 0 6px; padding-left: 8px; border-left: 4px solid #2563eb; }
+  .pd ul { margin: 0 0 6px 18px; }
+  .pd li { padding: 1px 0; }
+  .pd li.sub { list-style: none; margin-left: 4px; color: #374151; font-size: 12.5px; }
+  .pd li.sub::before { content: "· "; }
+  .pd p { margin: 2px 0 6px; }
+  .pt { border-collapse: collapse; width: 100%; font-size: 12px; margin: 8px 0 2px; }
+  .pt th { background: #eff6ff; border: 1px solid #d1d5db; padding: 5px 6px; font-weight: 600; white-space: nowrap; }
+  .pt td { border: 1px solid #d1d5db; padding: 5px 6px; text-align: right; }
+  .pt .l { text-align: left; }
+  .pt tr.cur td { font-weight: 700; background: #f8fafc; }
+  .pt-note { font-size: 11px; color: #6b7280; }
+  .pd-chart { margin: 8px 0; }
+  .pd-chart .legend { margin-top: 4px; }
+  .pd-foot { margin-top: 28px; font-size: 11px; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 8px; }
+  #print-doc { display: none; }
+  @media print {
+    @page { size: A4; margin: 14mm 13mm; }
+    body.printing { padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.printing .wrap, body.printing .toast { display: none !important; }
+    body.printing #print-doc { display: block; }
+    .pd h2, .pd table, .pd-chart, .pd li { break-inside: avoid; }
+    .pd h2 { break-after: avoid; }
+  }
 
   /* 입력 폼 (딜, 회의록) */
   .form { display: none; margin-bottom: 16px; border-color: var(--blue); }
@@ -341,6 +410,12 @@
     .doc-row { grid-template-columns: 1fr 1fr; }
     .doc-check { grid-column: 1 / -1; }
     .owner-grid { grid-template-columns: 1fr; }
+    .rp-kpis { grid-template-columns: 1fr 1fr; }
+    .rp-insight { grid-template-columns: 1fr; }
+    .rp-paper { padding: 8px; }
+    .rp-paper .pd { padding: 20px 16px; }
+    .rp-bar .btn, .rp-bar .btn-line { flex: 1; }
+    .pd-meta th { width: auto; }
   }
 </style>
 </head>
@@ -382,6 +457,7 @@
     <button class="tab on" data-view="dash" type="button">대시보드</button>
     <button class="tab" data-view="deals" type="button">주요 딜</button>
     <button class="tab" data-view="charts" type="button">차트</button>
+    <button class="tab" data-view="report" type="button">분석·보고</button>
     <button class="tab" data-view="meeting" type="button">주간 회의</button>
     <button class="tab" data-view="edit" type="button" id="tab-edit">월별 매출 입력</button>
     <button class="tab" data-view="members" type="button" id="tab-members">멤버 관리<span class="count" id="pending-count" style="display:none"></span></button>
@@ -555,6 +631,80 @@
     <div id="chart-list"></div>
   </div>
 
+  <!-- 분석·보고 -->
+  <div id="view-report" style="display:none">
+    <div class="box rp-bar">
+      <label class="rp-sel"><span>기준 월</span><select id="rp-month"></select></label>
+      <div class="seg" id="rp-range">
+        <button type="button" data-range="6">최근 6개월</button>
+        <button type="button" data-range="12" class="on">최근 12개월</button>
+        <button type="button" data-range="0">전체</button>
+      </div>
+      <span class="grow"></span>
+      <button class="btn-line" type="button" id="rp-csv">실적 표 내려받기</button>
+      <button class="btn" type="button" id="rp-draft">보고서 초안 만들기</button>
+    </div>
+    <div id="rp-empty" class="box" style="display:none"><div class="empty">월별 매출 데이터가 아직 없어요. "월별 매출 입력" 탭이나 차트 탭의 엑셀 불러오기로 먼저 넣어 주세요.</div></div>
+    <div id="rp-body">
+      <div class="kpis rp-kpis" id="rp-kpis"></div>
+      <div class="box rp-sec">
+        <h2>매출 추이 분석 <span class="auto">자동 분석</span></h2>
+        <ul class="rp-insight" id="rp-insight"></ul>
+        <div class="cmount" id="rp-chart-trend"></div>
+      </div>
+      <div class="grid two">
+        <div class="box"><h2>월별 목표 달성률</h2><div class="cmount" id="rp-chart-rate"></div></div>
+        <div class="box"><h2 id="rp-cum-title">누적 매출과 누적 목표</h2><div class="cmount" id="rp-chart-cum"></div></div>
+      </div>
+      <div class="box rp-sec"><h2>상품별 수주·진행 금액 <span class="auto">딜에서 자동</span></h2><div class="cmount" id="rp-chart-prod"></div></div>
+      <div class="box rp-sec"><h2>월별 실적 취합</h2><div class="tbl-wrap" id="rp-table"></div></div>
+    </div>
+
+    <div class="box rp-doc" id="rp-doc" style="display:none">
+      <div class="edit-head"><h2 id="rp-doc-title">보고서 초안</h2>
+        <div class="deal-btns"><button class="btn-line" type="button" id="rp-regen">숫자로 다시 쓰기</button><button class="btn-line" type="button" id="rp-close">닫기</button></div></div>
+      <p class="help">표준 양식에 맞춰 숫자로 자동 작성한 초안이에요. 문장은 자유롭게 고치면 되고, 표와 그래프는 자동으로 붙어요. 줄 앞에 "-"를 붙이면 글머리표, "·"를 붙이면 하위 항목이 돼요.</p>
+      <div class="fgrid">
+        <label class="fld wide"><span>보고서 제목</span><input id="rp-title"></label>
+        <label class="fld"><span>작성자</span><input id="rp-author"></label>
+        <label class="fld"><span>기준</span><input id="rp-period" readonly></label>
+      </div>
+      <div id="rp-sections"></div>
+      <div class="form-acts">
+        <button class="btn" type="button" id="rp-save">저장</button>
+        <button class="btn-line" type="button" id="rp-print">PDF로 저장·인쇄</button>
+        <button class="btn-line" type="button" id="rp-word">Word로 내려받기</button>
+        <button class="btn-line" type="button" id="rp-copy">텍스트 복사</button>
+        <button class="btn-line" type="button" id="rp-ai">AI용 문구 복사</button>
+        <span class="grow"></span>
+        <button class="btn-danger" type="button" id="rp-delete">삭제</button>
+      </div>
+      <div class="mini-title">문서 미리보기 (인쇄·PDF 모양 그대로)</div>
+      <div class="rp-paper"><div class="pd" id="rp-preview"></div></div>
+    </div>
+
+    <form class="box form" id="rp-settings" autocomplete="off">
+      <h2>보고서 표준 양식</h2>
+      <p class="help">팀 모두가 같은 모양으로 보고서를 쓰도록 정하는 곳이에요. 여기서 바꾸면 이후 만드는 모든 초안에 적용돼요.</p>
+      <div class="fgrid">
+        <label class="fld"><span>팀/부서 이름</span><input id="rs-team" placeholder="예: 반도체장비 영업팀"></label>
+        <label class="fld wide"><span>제목 규칙 ({월} 자리에 기준 월이 들어가요)</span><input id="rs-title" placeholder="{월} 영업 실적 보고"></label>
+        <label class="fld full"><span>맨 아래 문구 (선택)</span><input id="rs-footer" placeholder="예: 대외비 · 사내 보고용"></label>
+      </div>
+      <div class="mini-title">들어갈 항목과 순서 (이름도 바꿀 수 있어요)</div>
+      <div id="rs-sections"></div>
+      <div class="form-acts">
+        <button class="btn" type="submit" id="rs-save">양식 저장</button>
+        <button class="btn-line" type="button" id="rs-cancel">취소</button>
+      </div>
+    </form>
+
+    <div class="box">
+      <div class="edit-head"><h2>저장한 보고서</h2><button class="btn-line edit-only" type="button" id="rp-settings-btn">표준 양식 설정</button></div>
+      <div id="rp-list"></div>
+    </div>
+  </div>
+
   <!-- 데이터 수정 -->
   <div id="view-edit" style="display:none">
     <div class="refresh-note" id="refresh-note">
@@ -579,6 +729,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div id="print-doc"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -595,7 +746,7 @@
   let me = null;        // 내 멤버 정보 (권한, 승인 상태)
   let channel = null;   // 실시간 연결
   let view = 'dash';    // 지금 보고 있는 탭
-  let data = { monthly: [], pipeline: [], rank: [], deals: [], notes: [], actions: [], docs: [], charts: [] };
+  let data = { monthly: [], pipeline: [], rank: [], deals: [], notes: [], actions: [], docs: [], charts: [], reports: [], rpSettings: null };
   let members = [];
 
   // ── 공통 도우미 ──
@@ -625,7 +776,7 @@
   }
 
   function hideAll() {
-    ['auth', 'tabs', 'view-dash', 'view-deals', 'view-charts', 'view-meeting', 'view-edit', 'view-members'].forEach(id => { $(id).style.display = 'none'; });
+    ['auth', 'tabs', 'view-dash', 'view-deals', 'view-charts', 'view-report', 'view-meeting', 'view-edit', 'view-members'].forEach(id => { $(id).style.display = 'none'; });
     statusBox.style.display = 'none';
   }
 
@@ -1171,7 +1322,7 @@
   }
   function shortNum(v) {
     const a = Math.abs(v);
-    if (a >= 1e8) return +(v / 1e8).toFixed(a >= 1e9 ? 0 : 1) + '억';
+    if (a >= 1e8) return +(v / 1e8).toFixed(a >= 1e10 ? 0 : 1) + '억';
     if (a >= 1e4) return Math.round(v / 1e4).toLocaleString('ko-KR') + '만';
     return (Math.round(v * 100) / 100).toLocaleString('ko-KR');
   }
@@ -1196,23 +1347,28 @@
     const bottom = minV < 0 ? -niceMax(-minV * 1.05) : 0;
 
     // 가로축 글자: 다 들어가면 모두 가로로, 좁으면 비스듬히, 아주 많으면 일정 간격으로
-    const W = 600, padL = 54, padR = 14, padT = 22;
+    const unit = opts.unit || '';
+    const textW = t => Array.from(t).reduce((w, ch) => w + (/[ -~]/.test(ch) ? 0.6 : 1), 0);
+    let tickW = 0;
+    for (let i = 0; i <= 4; i++) tickW = Math.max(tickW, textW(shortNum(bottom + (top - bottom) * i / 4) + unit) * 11);
+    const W = Math.max(280, Math.round(opts.width || 600)), padL = Math.ceil(tickW) + 14, padR = 14, padT = 24;
     const innerW = W - padL - padR;
     const slotPx = innerW / n;
     const lbText = labels.map(lb => String(lb == null ? '' : lb));
-    const textW = t => Array.from(t).reduce((w, ch) => w + (/[ -~]/.test(ch) ? 0.6 : 1), 0);
     const fs = n > 12 ? 11 : 12;
     const longest = Math.max(...lbText.map(textW)) * fs;
     const labelMode = longest <= slotPx - 4 ? 'flat' : n <= 24 ? 'tilt' : 'step';
     const shown = lbText.map(t => t.length > 10 ? t.slice(0, 9) + '…' : t);
-    const tiltH = labelMode === 'tilt' ? Math.min(Math.max(...shown.map(textW)) * fs * 0.7, 70) : 0;
+    const ang = slotPx < 30 ? 65 : 40;
+    const tiltH = labelMode === 'tilt' ? Math.min(Math.max(...shown.map(textW)) * fs * (ang === 65 ? 0.92 : 0.7), 80) : 0;
     const padB = labelMode === 'tilt' ? 18 + tiltH : 34;
-    const H = 266 + padB;
+    const plotH = opts.height || Math.round(Math.min(380, Math.max(230, W * 0.4)));
+    const H = plotH + padB;
     const innerH = H - padT - padB;
     const y = v => padT + innerH - ((v - bottom) / (top - bottom)) * innerH;
     const slot = innerW / n;
     const bars = series.filter(s => s.kind === 'bar');
-    const groupW = Math.min(slot * 0.7, 30 * Math.max(bars.length, 1) + 18);
+    const groupW = Math.min(slot * 0.66, 64 * Math.max(bars.length, 1) + 8);
     const barW = bars.length ? groupW / bars.length : 0;
     const cx = i => padL + slot * i + slot / 2;
     const step = labelMode === 'step' ? Math.ceil(n / Math.floor(innerW / (longest + 8))) : 1;
@@ -1221,7 +1377,7 @@
     for (let i = 0; i <= 4; i++) {
       const v = bottom + (top - bottom) * i / 4, yy = y(v);
       s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy + '" y2="' + yy + '" stroke="#f3f4f6"/>'
-        + '<text x="' + (padL - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="#9ca3af">' + shortNum(v) + '</text>';
+        + '<text x="' + (padL - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="#9ca3af">' + shortNum(v) + unit + '</text>';
     }
     const zero = y(0);
     // 막대
@@ -1234,7 +1390,10 @@
         const fill = b.highlightLast ? (isLast ? '#2563eb' : '#bfdbfe') : b.color;
         s += '<rect x="' + (x + 1) + '" y="' + Math.min(y(v), zero) + '" width="' + Math.max(barW - 2, 1) + '" height="' + Math.abs(zero - y(v)) + '" rx="3" fill="' + fill + '">'
           + '<title>' + escapeHtml(labels[i] + ' · ' + b.name + ' ' + v.toLocaleString('ko-KR')) + '</title></rect>';
-        if (isLast) s += '<text x="' + (x + barW / 2) + '" y="' + (y(v) - 6) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">' + shortNum(v) + '</text>';
+        const vt = shortNum(v) + unit;
+        if (isLast) s += '<text x="' + (x + barW / 2) + '" y="' + (y(v) - 6) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">' + vt + '</text>';
+        else if (opts.values !== false && textW(vt) * 10.5 <= (bars.length > 1 ? barW + 6 : slot - 6) && n * bars.length <= 40)
+          s += '<text x="' + (x + barW / 2) + '" y="' + (v < 0 ? y(v) + 14 : y(v) - 5) + '" text-anchor="middle" font-size="10.5" fill="#4b5563">' + vt + '</text>';
       });
     });
     // 목표처럼 칸마다 끊어 그리는 점선
@@ -1259,13 +1418,16 @@
         const v = toNum(raw);
         if (v == null) return;
         s += '<circle cx="' + cx(i) + '" cy="' + y(v) + '" r="' + (n > 24 ? 2 : 3.5) + '" fill="#fff" stroke="' + l.color + '" stroke-width="2"><title>' + escapeHtml(labels[i] + ' · ' + l.name + ' ' + v.toLocaleString('ko-KR')) + '</title></circle>';
+        const lt = shortNum(v) + unit;
+        if (opts.values !== false && !bars.length && series.filter(x => x.kind === 'line').length === 1 && textW(lt) * 10.5 <= slot - 4)
+          s += '<text x="' + cx(i) + '" y="' + (y(v) - 9) + '" text-anchor="middle" font-size="10.5" fill="#4b5563">' + lt + '</text>';
       });
     });
     // 기준선
     refs.forEach(r => {
       const v = toNum(r.value), yy = y(v);
       s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy + '" y2="' + yy + '" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>'
-        + '<text x="' + (padL + 6) + '" y="' + (yy - 5) + '" text-anchor="start" font-size="11" font-weight="600" fill="#dc2626">' + escapeHtml((r.name || '기준') + ' ' + shortNum(v)) + '</text>';
+        + '<text x="' + (W - padR - 4) + '" y="' + (yy - 5) + '" text-anchor="end" font-size="11" font-weight="600" fill="#dc2626">' + escapeHtml((r.name || '기준') + ' ' + shortNum(v) + unit) + '</text>';
     });
     // x축 글자
     shown.forEach((t, i) => {
@@ -1274,7 +1436,7 @@
       const attrs = 'font-size="' + fs + '" fill="' + (strong ? '#111827' : '#6b7280') + '" font-weight="' + (strong ? 700 : 400) + '"';
       const ly = padT + innerH + 16;
       s += labelMode === 'tilt'
-        ? '<text x="' + cx(i) + '" y="' + ly + '" text-anchor="end" transform="rotate(-40 ' + cx(i) + ' ' + ly + ')" ' + attrs + '><title>' + escapeHtml(lbText[i]) + '</title>' + escapeHtml(t) + '</text>'
+        ? '<text x="' + cx(i) + '" y="' + ly + '" text-anchor="end" transform="rotate(-' + ang + ' ' + cx(i) + ' ' + ly + ')" ' + attrs + '><title>' + escapeHtml(lbText[i]) + '</title>' + escapeHtml(t) + '</text>'
         : '<text x="' + cx(i) + '" y="' + (H - 12) + '" text-anchor="middle" ' + attrs + '><title>' + escapeHtml(lbText[i]) + '</title>' + escapeHtml(t) + '</text>';
     });
     s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + zero + '" y2="' + zero + '" stroke="#d1d5db"/></svg>';
@@ -1287,6 +1449,45 @@
       return '<span>' + sw + escapeHtml(x.name) + '</span>';
     }).concat(refs.map(r => '<span><i class="ref"></i>' + escapeHtml(r.name || '기준') + '</span>'));
     return s + '<div class="legend chart-legend">' + leg.join('') + '</div>';
+  }
+
+  // ── 그래프를 칸 너비에 맞춰 그리기 (화면 크기가 바뀌면 다시 그림) ──
+  const chartRO = 'ResizeObserver' in window ? new ResizeObserver(list => list.forEach(en => {
+    const el = en.target, w = Math.round(en.contentRect.width);
+    if (w && Math.abs(w - (el._w || 0)) > 8) paintChart(el);
+  })) : null;
+  function paintChart(el) {
+    const a = el._chart;
+    if (!a) return;
+    const w = el.clientWidth;
+    el._w = w;
+    el.innerHTML = comboChart(a.labels, a.series, a.refs, Object.assign({}, a.opts, { width: w || 600 }));
+  }
+  function mountChart(el, labels, series, refs, opts) {
+    if (!el) return;
+    el._chart = { labels, series, refs, opts: opts || {} };
+    paintChart(el);
+    if (chartRO && !el._watched) { chartRO.observe(el); el._watched = true; }
+  }
+  window.addEventListener('resize', () => { if (!chartRO) document.querySelectorAll('.cmount').forEach(paintChart); });
+
+  // 차트 아래 요약 숫자 (합계, 평균, 최고, 최저, 마지막 변화)
+  function chg(v) { return v == null || !isFinite(v) ? '-' : (v > 0.05 ? '▲ ' : v < -0.05 ? '▼ ' : '') + Math.abs(v).toFixed(1) + '%'; }
+  function chartStats(c) {
+    const labels = c.labels || [];
+    return (c.series || []).slice(0, 4).map(sr => {
+      const pts = (sr.values || []).map((v, i) => ({ v: toNum(v), i })).filter(p => p.v != null);
+      if (!pts.length) return '';
+      const tot = sum(pts, p => p.v);
+      const mx = pts.reduce((a, p) => p.v > a.v ? p : a), mn = pts.reduce((a, p) => p.v < a.v ? p : a);
+      const last = pts[pts.length - 1], pv = pts[pts.length - 2];
+      const ch = pv && pv.v ? (last.v - pv.v) / Math.abs(pv.v) * 100 : null;
+      return '<div class="cs"><b>' + escapeHtml(sr.name) + '</b>'
+        + '<span>합계 <em>' + shortNum(tot) + '</em></span><span>평균 <em>' + shortNum(tot / pts.length) + '</em></span>'
+        + '<span>최고 <em>' + escapeHtml(labels[mx.i] || '') + ' ' + shortNum(mx.v) + '</em></span>'
+        + '<span>최저 <em>' + escapeHtml(labels[mn.i] || '') + ' ' + shortNum(mn.v) + '</em></span>'
+        + (ch != null ? '<span>마지막 <em>' + shortNum(last.v) + ' (' + chg(ch) + ')</em></span>' : '') + '</div>';
+    }).join('');
   }
 
   // ── 월별 매출 그래프 (추가한 실선/기준선 함께) ──
@@ -1310,21 +1511,29 @@
       });
       refs = ex.ref_lines || [];
     }
-    box.innerHTML = comboChart(labels, series, refs, { highlightLast: true, title: '월별 매출' });
+    mountChart(box, labels, series, refs, { highlightLast: true, title: '월별 매출', values: false });
   }
 
   // ── 직접 만든 차트 ──
   function chartBox(c, withEdit) {
-    return '<div class="box"><div class="edit-head"><h2>' + escapeHtml(c.title) + '</h2>'
+    return '<div class="box chart-box"><div class="edit-head"><h2>' + escapeHtml(c.title) + '</h2>'
       + (withEdit && canEdit() ? '<button class="btn-line" type="button" data-edit-chart="' + c.id + '">수정</button>' : '') + '</div>'
-      + comboChart(c.labels || [], c.series || [], c.ref_lines || [], { title: c.title }) + '</div>';
+      + '<div class="chart-stats">' + chartStats(c) + '</div>'
+      + '<div class="cmount" data-chart-id="' + c.id + '"></div></div>';
+  }
+  function mountIn(root) {
+    root.querySelectorAll('[data-chart-id]').forEach(el => {
+      const c = data.charts.find(x => String(x.id) === el.dataset.chartId);
+      if (c) mountChart(el, c.labels || [], c.series || [], c.ref_lines || [], { title: c.title });
+    });
   }
   function renderCharts() {
     const list = data.charts.filter(c => !c.base).sort((a, b) => (num(a.sort_order) - num(b.sort_order)) || (a.id - b.id));
-    $('chart-list').innerHTML = list.length ? '<div class="grid two">' + list.map(c => chartBox(c, true)).join('') + '</div>'
+    $('chart-list').innerHTML = list.length ? '<div class="chart-col">' + list.map(c => chartBox(c, true)).join('') + '</div>'
       : '<div class="box"><div class="empty">아직 만든 차트가 없어요' + (canEdit() ? '. 위에 엑셀 파일을 넣거나 "빈 차트 만들기"를 눌러 보세요.' : '') + '</div></div>';
     const dash = list.filter(c => c.on_dashboard);
-    $('dash-charts').innerHTML = dash.length ? '<div class="grid two">' + dash.map(c => chartBox(c, false)).join('') + '</div>' : '';
+    $('dash-charts').innerHTML = dash.length ? '<div class="chart-col">' + dash.map(c => chartBox(c, false)).join('') + '</div>' : '';
+    mountIn($('chart-list')); mountIn($('dash-charts'));
     const ex = monthlyExtra();
     $('monthly-lines-btn').textContent = ex && ((ex.series || []).length || (ex.ref_lines || []).length) ? '선 수정' : '+ 선 추가';
   }
@@ -1434,9 +1643,9 @@
         { name: '매출 (진한 색: 이번 달)', kind: 'bar', values: data.monthly.map(m => num(m.revenue)), highlightLast: true },
         { name: '목표', kind: 'dash', values: data.monthly.map(m => num(m.target)) }
       ].concat(c.series.map(x => ({ name: x.name, kind: 'line', values: x.values })));
-      $('cf-preview').innerHTML = comboChart(data.monthly.map(m => m.month), series, c.refs, { highlightLast: true });
+      mountChart($('cf-preview'), data.monthly.map(m => m.month), series, c.refs, { highlightLast: true, values: false });
     } else {
-      $('cf-preview').innerHTML = comboChart(c.labels, c.series, c.refs, {});
+      mountChart($('cf-preview'), c.labels, c.series, c.refs, {});
     }
   }
 
@@ -2308,10 +2517,537 @@
     await loadData();
   });
 
+  // ══ 분석·보고: 매출 실적 취합, 추이 분석, 보고서 초안(표준 양식) ══
+  // 보고서 문장은 이 화면 안에서 숫자로 만듭니다. 데이터를 외부(AI 등)로 보내지 않습니다.
+  const RP_SECTIONS = [
+    { key: 'summary', title: '요약' },
+    { key: 'perf', title: '매출 실적', attach: '월별 실적 표' },
+    { key: 'trend', title: '추이 분석', attach: '매출 추이 그래프' },
+    { key: 'pipeline', title: '수주 및 파이프라인', attach: '주요 딜 표' },
+    { key: 'issues', title: '이슈 및 리스크' },
+    { key: 'plan', title: '향후 계획' }
+  ];
+  let rpRange = 12, rpBase = '', rpReady = true, rpEd = null, rpChannel = null, rpEditSettings = null;
+
+  function parseYM(label) {
+    const s = String(label == null ? '' : label).trim();
+    let m = s.match(/^(\d{4})\s*[-./년]\s*(\d{1,2})(?!\d)/);
+    if (m) return { y: +m[1], m: +m[2] };
+    m = s.match(/^(\d{2})\s*[-./년]\s*(\d{1,2})(?!\d)/);
+    if (m) return { y: 2000 + +m[1], m: +m[2] };
+    m = s.match(/^(\d{1,2})\s*월/);
+    if (m) return { y: null, m: +m[1] };
+    return null;
+  }
+
+  // 월별 매출 줄 → 분석용 줄 (달성률, 전월 대비, 전년 동월 대비, 누적, 3개월 평균)
+  function monthRows() {
+    const rows = data.monthly.map(m => ({ label: String(m.month == null ? '' : m.month).trim(), revenue: num(m.revenue), target: num(m.target), p: parseYM(m.month) }));
+    // 연도 없이 "1월"처럼 쓴 줄은 순서대로 연도를 추정 (마지막 줄 = 올해 또는 작년)
+    const now = new Date();
+    let nY = null, nM = null;
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const r = rows[i], p = r.p;
+      r.y = null; r.m = null;
+      if (p && p.m >= 1 && p.m <= 12) {
+        r.m = p.m;
+        if (p.y) r.y = p.y;
+        else if (nY == null) r.y = p.m <= now.getMonth() + 1 ? now.getFullYear() : now.getFullYear() - 1;
+        else r.y = p.m < nM ? nY : nY - 1;
+        nY = r.y; nM = r.m;
+      }
+    }
+    rows.forEach((r, i) => {
+      const pv = rows[i - 1];
+      r.rate = r.target > 0 ? r.revenue / r.target * 100 : null;
+      r.prev = pv ? pv.revenue : null;
+      r.mom = pv && pv.revenue > 0 ? (r.revenue - pv.revenue) / pv.revenue * 100 : null;
+      const ly = r.y != null ? rows.find(x => x.y === r.y - 1 && x.m === r.m) : null;
+      r.ly = ly ? ly.revenue : null;
+      r.yoy = ly && ly.revenue > 0 ? (r.revenue - ly.revenue) / ly.revenue * 100 : null;
+      const same = rows.slice(0, i + 1).filter(x => r.y == null || x.y === r.y);
+      r.cum = sum(same, x => x.revenue);
+      r.cumT = sum(same, x => x.target);
+      r.cumRate = r.cumT > 0 ? r.cum / r.cumT * 100 : null;
+      const w = rows.slice(Math.max(0, i - 2), i + 1);
+      r.ma3 = w.length === 3 ? sum(w, x => x.revenue) / 3 : null;
+    });
+    return rows;
+  }
+
+  function pctTxt(v) { return v == null || !isFinite(v) ? '-' : v.toFixed(1) + '%'; }
+
+  function rpAnalysis() {
+    const all = monthRows();
+    if (!all.length) return null;
+    let bi = all.map(r => r.label).lastIndexOf(rpBase);
+    if (bi < 0) bi = all.length - 1;
+    const b = all[bi];
+    const rows = all.slice(rpRange ? Math.max(0, bi - rpRange + 1) : 0, bi + 1);
+    const prev3 = all.slice(Math.max(0, bi - 5), Math.max(0, bi - 2));
+    const ma3prev = prev3.length === 3 ? sum(prev3, x => x.revenue) / 3 : null;
+    const streak = test => { let k = 0; for (let i = bi; i >= 0 && test(all[i], all[i - 1]); i--) k++; return k; };
+    const up = streak((r, p) => p && r.revenue > p.revenue);
+    const down = streak((r, p) => p && r.revenue < p.revenue);
+    const hit = streak(r => r.target > 0 && r.revenue >= r.target);
+    const miss = streak(r => r.target > 0 && r.revenue < r.target);
+    const yearRows = all.filter(x => b.y == null || x.y === b.y);
+    const yearTarget = sum(yearRows, x => x.target);
+    const remain = yearRows.filter(x => all.indexOf(x) > bi && x.target > 0).length;
+    const best = rows.reduce((a, r) => r.revenue > a.revenue ? r : a, rows[0]);
+    const worst = rows.reduce((a, r) => r.revenue < a.revenue ? r : a, rows[0]);
+    const hitCnt = rows.filter(r => r.target > 0 && r.revenue >= r.target).length;
+    const tgtCnt = rows.filter(r => r.target > 0).length;
+
+    // 딜 현황 (작성 시점 기준)
+    const t = todayStr(), ym = t.slice(0, 7), yy = t.slice(0, 4);
+    const nd = new Date(t + 'T00:00:00'); nd.setMonth(nd.getMonth() + 1, 1);
+    const nextYm = fmtDate(nd).slice(0, 7);
+    const wonDate = d => localDate(d.won_at) || d.expected_date || localDate(d.updated_at) || '';
+    const open = data.deals.filter(isOpen);
+    const wonM = data.deals.filter(d => isWon(d) && wonDate(d).slice(0, 7) === ym).sort((a, c) => num(c.amount) - num(a.amount));
+    const late = open.filter(isLate).sort((a, c) => num(c.amount) - num(a.amount));
+    const missing = data.deals.filter(d => !isLost(d)).map(d => ({ d, m: missingDocs(d) })).filter(x => x.m.length);
+    const lateTodo = data.actions.filter(a => !a.done && a.due_date && a.due_date < t);
+    const todo = data.actions.filter(a => !a.done).sort((a, c) => (a.due_date || '9999') < (c.due_date || '9999') ? -1 : 1);
+    const nextDeals = open.filter(d => d.expected_date && d.expected_date.slice(0, 7) === nextYm).sort((a, c) => num(c.amount) - num(a.amount));
+    const thisDeals = open.filter(d => d.expected_date && d.expected_date.slice(0, 7) === ym && d.expected_date >= t);
+    const top = open.slice().sort((a, c) => weighted(c) - weighted(a)).slice(0, 5);
+    const byStage = FLOW.slice(0, 4).map(st => ({ st, n: open.filter(d => stageOf(d) === st).length, amt: sum(open.filter(d => stageOf(d) === st), d => num(d.amount)) }));
+    const prod = {};
+    data.deals.forEach(d => {
+      const k = (d.equipment || '').trim() || '기타';
+      prod[k] = prod[k] || { name: k, won: 0, open: 0 };
+      if (isWon(d) && wonDate(d).slice(0, 4) === yy) prod[k].won += num(d.amount);
+      if (isOpen(d)) prod[k].open += num(d.amount);
+    });
+    const products = Object.values(prod).filter(x => x.won || x.open).sort((a, c) => (c.won + c.open) - (a.won + a.open)).slice(0, 8);
+    const f = forecastCalc();
+    return {
+      all, bi, b, rows, ma3prev, up, down, hit, miss, yearTarget, remain, best, worst, hitCnt, tgtCnt,
+      isLatest: bi === all.length - 1, cumLabel: b.y != null ? b.y + '년 누적' : '누적',
+      open, wonM, late, missing, lateTodo, todo, nextDeals, thisDeals, top, byStage, products, f, yy, nextYm
+    };
+  }
+
+  // 자동 분석 문장 (화면 + 보고서 공통)
+  function trendLines(A) {
+    const b = A.b, L = [];
+    if (b.ma3 != null && A.ma3prev) {
+      const d = (b.ma3 - A.ma3prev) / A.ma3prev * 100;
+      L.push('최근 3개월 평균 매출 ' + won(b.ma3) + ', 직전 3개월 평균 대비 ' + chg(d) + (d > 3 ? ' (상승 흐름)' : d < -3 ? ' (하락 흐름)' : ' (보합)'));
+    } else if (b.ma3 != null) L.push('최근 3개월 평균 매출 ' + won(b.ma3));
+    if (A.up >= 2) L.push(A.up + '개월 연속 매출 증가');
+    if (A.down >= 2) L.push(A.down + '개월 연속 매출 감소');
+    if (A.hit >= 2) L.push(A.hit + '개월 연속 목표 달성');
+    if (A.miss >= 2) L.push(A.miss + '개월 연속 목표 미달');
+    if (A.rows.length > 1) L.push('조회 기간 최고 ' + A.best.label + ' ' + won(A.best.revenue) + ', 최저 ' + A.worst.label + ' ' + won(A.worst.revenue));
+    if (A.tgtCnt) L.push('조회 기간 ' + A.tgtCnt + '개월 중 ' + A.hitCnt + '개월 목표 달성');
+    if (b.cumT > 0) {
+      const gap = b.cum - b.cumT;
+      L.push(A.cumLabel + ' 매출 ' + won(b.cum) + ', 누적 목표 대비 ' + pctTxt(b.cumRate) + ' (' + won(Math.abs(gap)) + ' ' + (gap >= 0 ? '초과' : '부족') + ')');
+    }
+    if (A.remain > 0 && A.yearTarget > b.cum) L.push('연간 목표 ' + won(A.yearTarget) + ' 달성을 위해 남은 ' + A.remain + '개월 동안 월 평균 ' + won((A.yearTarget - b.cum) / A.remain) + ' 필요');
+    return L;
+  }
+
+  function dealLine(d, extra) {
+    return d.title + ' (' + [d.customer, stageOf(d), extra].filter(Boolean).join(', ') + ') ' + won(d.amount);
+  }
+
+  // 보고서 항목별 초안
+  function draftText(key, A) {
+    const b = A.b, L = [];
+    const add = x => L.push('- ' + x), sub = x => L.push('  · ' + x);
+    if (key === 'summary') {
+      add(b.label + ' 매출 ' + won(b.revenue) + (b.target > 0 ? ', 목표 ' + won(b.target) + ' 대비 ' + pctTxt(b.rate) + (b.revenue >= b.target ? ' 달성' : ' (미달)') : ''));
+      add('전월 대비 ' + chg(b.mom) + (b.yoy != null ? ', 전년 동월 대비 ' + chg(b.yoy) : ''));
+      if (b.cumT > 0) add(A.cumLabel + ' 매출 ' + won(b.cum) + ' (누적 목표 대비 ' + pctTxt(b.cumRate) + ')');
+      add('진행 중 딜 ' + A.open.length + '건 ' + won(sum(A.open, d => num(d.amount))) + ', 확률 반영 ' + won(sum(A.open, weighted)));
+      if (A.isLatest && A.f.target > 0) add('이번 달 말 예상 매출 ' + won(A.f.forecast) + ' (목표 대비 ' + pctTxt(A.f.forecast / A.f.target * 100) + ')');
+      if (A.late.length) add('주의: 예상 수주일이 지난 딜 ' + A.late.length + '건 ' + won(sum(A.late, d => num(d.amount))));
+    } else if (key === 'perf') {
+      add(b.label + ' 매출 ' + won(b.revenue) + (b.target > 0 ? ' / 목표 ' + won(b.target) + ' / 달성률 ' + pctTxt(b.rate) : ''));
+      if (b.target > 0) add('목표 대비 ' + won(Math.abs(b.revenue - b.target)) + (b.revenue >= b.target ? ' 초과' : ' 부족'));
+      if (b.prev != null) add('전월 ' + won(b.prev) + ' 대비 ' + (b.revenue >= b.prev ? '+' : '-') + won(Math.abs(b.revenue - b.prev)) + ' (' + chg(b.mom) + ')');
+      if (b.ly != null) add('전년 동월 ' + won(b.ly) + ' 대비 ' + chg(b.yoy));
+      if (A.rows.length > 1) add('조회 기간 최고 ' + A.best.label + ' ' + won(A.best.revenue) + ', 최저 ' + A.worst.label + ' ' + won(A.worst.revenue));
+      if (A.wonM.length) {
+        add('이번 달 수주 ' + A.wonM.length + '건 ' + won(sum(A.wonM, d => num(d.amount))));
+        A.wonM.slice(0, 3).forEach(d => sub(dealLine(d)));
+      }
+    } else if (key === 'trend') {
+      trendLines(A).forEach(add);
+      if (!L.length) add('비교할 이전 달 데이터가 부족함');
+    } else if (key === 'pipeline') {
+      add('진행 중 딜 ' + A.open.length + '건 ' + won(sum(A.open, d => num(d.amount))) + ', 확률 반영 금액 ' + won(sum(A.open, weighted)));
+      add('단계별: ' + A.byStage.map(x => x.st + ' ' + x.n + '건').join(', '));
+      if (A.top.length) {
+        add('확률 반영 금액 기준 주요 딜');
+        A.top.slice(0, 3).forEach(d => sub(dealLine(d, d.expected_date ? shortDate(d.expected_date) + ' 예정' : '')));
+      }
+      if (A.products.length) add('상품별 (올해 수주 / 진행 중): ' + A.products.slice(0, 3).map(p => p.name + ' ' + money(p.won) + ' / ' + money(p.open)).join(', '));
+    } else if (key === 'issues') {
+      if (A.late.length) { add('예상 수주일이 지난 딜 ' + A.late.length + '건'); A.late.slice(0, 3).forEach(d => sub(dealLine(d, shortDate(d.expected_date) + ' 예정이었음'))); }
+      if (A.missing.length) add('지난 단계 서류 미완료 ' + A.missing.length + '건 (' + A.missing.slice(0, 3).map(x => x.d.title).join(', ') + ')');
+      if (A.lateTodo.length) add('기한 지난 할 일 ' + A.lateTodo.length + '건');
+      if (b.target > 0 && b.revenue < b.target) add(b.label + ' 목표 대비 ' + won(b.target - b.revenue) + ' 부족');
+      if (A.miss >= 2) add(A.miss + '개월 연속 목표 미달');
+      if (!L.length) add('특이 리스크 없음');
+    } else if (key === 'plan') {
+      if (A.thisDeals.length) { add('이번 달 남은 마감 예정 딜 ' + A.thisDeals.length + '건'); A.thisDeals.slice(0, 3).forEach(d => sub(dealLine(d, shortDate(d.expected_date)))); }
+      if (A.nextDeals.length) { add('다음 달 마감 예정 딜 ' + A.nextDeals.length + '건 ' + won(sum(A.nextDeals, d => num(d.amount)))); A.nextDeals.slice(0, 3).forEach(d => sub(dealLine(d, shortDate(d.expected_date)))); }
+      if (A.todo.length) { add('회의에서 정한 할 일 ' + A.todo.length + '건'); A.todo.slice(0, 4).forEach(a => sub(a.task + ' (' + (a.owner || '담당 미정') + (a.due_date ? ', ~' + shortDate(a.due_date) : '') + ')')); }
+      add('(추가 계획을 적어 주세요)');
+    }
+    return L.join('\n');
+  }
+
+  // ── 표준 양식 설정 ──
+  function rpSettings() {
+    const st = data.rpSettings || {};
+    const saved = Array.isArray(st.sections) ? st.sections : [];
+    const list = saved.filter(x => RP_SECTIONS.some(d => d.key === x.key)).map(x => ({ key: x.key, title: x.title || RP_SECTIONS.find(d => d.key === x.key).title, on: x.on !== false }));
+    RP_SECTIONS.forEach(d => { if (!list.some(x => x.key === d.key)) list.push({ key: d.key, title: d.title, on: true }); });
+    return { team: st.team_name || '영업팀', titleFmt: st.title_format || '{월} 영업 실적 보고', footer: st.footer || '', sections: list };
+  }
+
+  // ── 화면 그리기 ──
+  function renderReport() {
+    const sel = $('rp-month');
+    const labels = data.monthly.map(m => String(m.month == null ? '' : m.month).trim());
+    if (!rpBase || !labels.includes(rpBase)) rpBase = labels[labels.length - 1] || '';
+    sel.innerHTML = labels.map(l => '<option' + (l === rpBase ? ' selected' : '') + '>' + escapeHtml(l) + '</option>').join('');
+    document.querySelectorAll('[data-range]').forEach(x => x.classList.toggle('on', Number(x.dataset.range) === rpRange));
+    renderReportList();
+    const A = rpAnalysis();
+    $('rp-empty').style.display = A ? 'none' : '';
+    $('rp-body').style.display = A ? '' : 'none';
+    $('rp-draft').disabled = !A;
+    if (!A) return;
+    const b = A.b;
+    const k = (label, value, note, warn) => '<div class="kpi' + (warn ? ' warn' : '') + '"><div class="label">' + escapeHtml(label) + '</div><div class="kpi-v">' + escapeHtml(value) + '</div><div class="note">' + escapeHtml(note) + '</div></div>';
+    $('rp-kpis').innerHTML =
+      k(b.label + ' 매출', won(b.revenue), b.target > 0 ? '목표 ' + won(b.target) + ' · 달성률 ' + pctTxt(b.rate) : '목표 없음', b.target > 0 && b.revenue < b.target)
+      + k('전월 대비', chg(b.mom), b.prev != null ? '전월 ' + won(b.prev) : '이전 달 데이터 없음', b.mom != null && b.mom < 0)
+      + k('전년 동월 대비', chg(b.yoy), b.ly != null ? '작년 ' + won(b.ly) : '작년 같은 달 데이터 없음', b.yoy != null && b.yoy < 0)
+      + k(A.cumLabel + ' 매출', won(b.cum), b.cumT > 0 ? '누적 목표 대비 ' + pctTxt(b.cumRate) : '누적 목표 없음', b.cumRate != null && b.cumRate < 100)
+      + k('최근 3개월 평균', b.ma3 != null ? won(b.ma3) : '-', b.ma3 != null && A.ma3prev ? '직전 3개월 대비 ' + chg((b.ma3 - A.ma3prev) / A.ma3prev * 100) : '3개월 이상 데이터 필요')
+      + k('확률 반영 파이프라인', won(sum(A.open, weighted)), '진행 중 ' + A.open.length + '건 · 총 ' + won(sum(A.open, d => num(d.amount))));
+    $('rp-insight').innerHTML = trendLines(A).map(x => '<li>' + escapeHtml(x) + '</li>').join('') || '<li class="none">비교할 이전 달 데이터가 부족해요</li>';
+
+    const R = A.rows, lb = R.map(r => r.label);
+    const tr = [
+      { name: '매출 (진한 색: 기준 월)', kind: 'bar', values: R.map(r => r.revenue), highlightLast: true },
+      { name: '목표', kind: 'dash', values: R.map(r => r.target || null) },
+      { name: '3개월 평균', kind: 'line', values: R.map(r => r.ma3) }
+    ];
+    if (R.some(r => r.ly != null)) tr.push({ name: '전년 같은 달', kind: 'line', values: R.map(r => r.ly) });
+    mountChart($('rp-chart-trend'), lb, tr, [], { highlightLast: true, title: '매출 추이', values: false });
+    mountChart($('rp-chart-rate'), lb, [{ name: '달성률', kind: 'bar', values: R.map(r => r.rate == null ? null : Math.round(r.rate * 10) / 10) }], [{ name: '목표 100%', value: 100 }], { unit: '%', title: '달성률', values: false });
+    const cumRows = R.filter(r => b.y == null || r.y === b.y);
+    $('rp-cum-title').textContent = A.cumLabel + ' 매출과 누적 목표';
+    mountChart($('rp-chart-cum'), cumRows.map(r => r.label), [
+      { name: '누적 매출', kind: 'bar', values: cumRows.map(r => r.cum) },
+      { name: '누적 목표', kind: 'line', values: cumRows.map(r => r.cumT || null) }
+    ], [], { title: '누적', values: false });
+    if (A.products.length) mountChart($('rp-chart-prod'), A.products.map(p => p.name), [
+      { name: A.yy + '년 수주', kind: 'bar', values: A.products.map(p => p.won) },
+      { name: '진행 중', kind: 'bar', values: A.products.map(p => p.open), color: '#93c5fd' }
+    ], [], { title: '상품별' });
+    else $('rp-chart-prod').innerHTML = '<div class="empty">딜에 장비/상품을 넣으면 여기에 상품별로 모여요</div>';
+    $('rp-table').innerHTML = perfTable(R.slice().reverse(), b.label, true);
+  }
+
+  function perfTable(rows, baseLabel, screen) {
+    const cell = v => v == null ? '-' : v;
+    return '<table class="' + (screen ? 'rtbl' : 'pt') + '"><thead><tr><th class="l">월</th><th>매출</th><th>목표</th><th>달성률</th><th>전월 대비</th><th>전년 동월 대비</th><th>누적 매출</th><th>누적 달성률</th></tr></thead><tbody>'
+      + rows.map(r => '<tr' + (r.label === baseLabel ? ' class="cur"' : '') + '><td class="l">' + escapeHtml(r.label) + '</td><td>' + money(r.revenue) + '</td><td>' + (r.target ? money(r.target) : '-') + '</td>'
+        + '<td class="' + (r.rate != null && r.rate < 100 ? 'neg' : '') + '">' + pctTxt(r.rate) + '</td><td class="' + (r.mom < 0 ? 'neg' : '') + '">' + chg(r.mom) + '</td><td class="' + (r.yoy < 0 ? 'neg' : '') + '">' + chg(r.yoy) + '</td>'
+        + '<td>' + money(r.cum) + '</td><td>' + cell(r.cumRate == null ? null : pctTxt(r.cumRate)) + '</td></tr>').join('')
+      + '</tbody></table>' + (screen ? '' : '<div class="pt-note">단위: 원 (억/만 단위 표시)</div>');
+  }
+
+  function renderReportList() {
+    const box = $('rp-list');
+    if (!rpReady) { box.innerHTML = '<div class="empty">보고서를 저장하려면 관리자가 새 설정 SQL(app-setup.sql)을 한 번 실행해야 해요. 초안 만들기, PDF, Word는 지금도 쓸 수 있어요.</div>'; return; }
+    const list = data.reports || [];
+    box.innerHTML = list.length ? list.map(r => '<div class="sitem"><div><div class="sm">' + escapeHtml(r.title) + '</div><div class="ss">'
+      + escapeHtml([r.period ? '기준 ' + r.period : '', r.author, '수정 ' + new Date(r.updated_at || r.created_at).toLocaleDateString('ko-KR')].filter(Boolean).join(' · ')) + '</div></div>'
+      + '<button class="btn-line" type="button" data-open-report="' + r.id + '">열기</button></div>').join('')
+      : '<div class="empty">아직 저장한 보고서가 없어요. 위에서 "보고서 초안 만들기"를 눌러 보세요.</div>';
+  }
+
+  $('rp-month').addEventListener('change', e => { rpBase = e.target.value; renderReport(); });
+  document.querySelectorAll('[data-range]').forEach(x => x.addEventListener('click', () => { rpRange = Number(x.dataset.range); renderReport(); }));
+
+  // ── 실적 표 내려받기 (엑셀에서 열리는 CSV) ──
+  function download(name, text, type) {
+    const blob = new Blob(['﻿' + text], { type });
+    const a = document.createElement('a');
+    a.href = window.URL.createObjectURL(blob);
+    a.download = name.replace(/[\\/:*?"<>|]/g, '_');
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => window.URL.revokeObjectURL(a.href), 2000);
+  }
+  $('rp-csv').addEventListener('click', () => {
+    const A = rpAnalysis();
+    if (!A) return;
+    const q = v => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    const r1 = v => v == null || !isFinite(v) ? '' : Math.round(v * 10) / 10;
+    const lines = [['월', '매출(원)', '목표(원)', '달성률(%)', '전월 대비(%)', '전년 동월 대비(%)', '누적 매출(원)', '누적 달성률(%)', '3개월 평균(원)'].join(',')]
+      .concat(A.rows.map(r => [q(r.label), r.revenue, r.target, r1(r.rate), r1(r.mom), r1(r.yoy), r.cum, r1(r.cumRate), r.ma3 == null ? '' : Math.round(r.ma3)].join(',')));
+    download('매출실적_' + A.b.label + '.csv', lines.join('\r\n'), 'text/csv;charset=utf-8');
+  });
+
+  // ── 보고서 초안 편집 ──
+  function makeSnapshot(A) {
+    const keep = r => ({ label: r.label, revenue: r.revenue, target: r.target, rate: r.rate, mom: r.mom, yoy: r.yoy, ly: r.ly, cum: r.cum, cumRate: r.cumRate, ma3: r.ma3 });
+    return {
+      base: A.b.label, rows: A.rows.slice(-12).map(keep),
+      deals: A.top.map(d => ({ title: d.title, customer: d.customer || '', owner: d.owner || '', stage: stageOf(d), expected_date: d.expected_date || '', amount: num(d.amount), probability: num(d.probability) }))
+    };
+  }
+  function openReport(rep) {
+    const st = rpSettings();
+    if (rep) {
+      rpEd = { id: rep.id, title: rep.title, author: rep.author || '', period: rep.period || '', sections: rep.sections || [], snapshot: rep.snapshot || { rows: [], deals: [] } };
+    } else {
+      const A = rpAnalysis();
+      if (!A) return;
+      rpEd = {
+        id: null, title: st.titleFmt.replace(/\{월\}/g, A.b.label), author: me.name || '', period: A.b.label,
+        sections: st.sections.filter(x => x.on).map(x => ({ key: x.key, title: x.title, text: draftText(x.key, A) })),
+        snapshot: makeSnapshot(A)
+      };
+    }
+    $('rp-doc-title').textContent = rpEd.id ? '보고서 수정' : '보고서 초안';
+    $('rp-title').value = rpEd.title; $('rp-author').value = rpEd.author; $('rp-period').value = rpEd.period;
+    $('rp-save').style.display = canEdit() && rpReady ? '' : 'none';
+    $('rp-delete').style.display = canEdit() && rpEd.id ? '' : 'none';
+    $('rp-delete').classList.remove('sure'); $('rp-delete').textContent = '삭제';
+    renderSectionInputs();
+    renderDocPreview();
+    $('rp-doc').style.display = 'block';
+    $('rp-doc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function renderSectionInputs() {
+    $('rp-sections').innerHTML = rpEd.sections.map((x, i) => {
+      const def = RP_SECTIONS.find(d => d.key === x.key) || {};
+      return '<label class="fld full rp-s"><span>' + (i + 1) + '. ' + escapeHtml(x.title) + (def.attach ? ' <em>+ ' + def.attach + ' 자동 첨부</em>' : '') + '</span>'
+        + '<textarea data-sec="' + i + '" rows="' + Math.min(Math.max(String(x.text || '').split('\n').length + 1, 3), 12) + '">' + escapeHtml(x.text || '') + '</textarea></label>';
+    }).join('');
+  }
+  let previewTimer = null;
+  $('rp-doc').addEventListener('input', e => {
+    if (!rpEd) return;
+    const t = e.target;
+    if (t.dataset.sec != null) rpEd.sections[Number(t.dataset.sec)].text = t.value;
+    else if (t.id === 'rp-title') rpEd.title = t.value;
+    else if (t.id === 'rp-author') rpEd.author = t.value;
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(renderDocPreview, 250);
+  });
+
+  // 글 → 문서 HTML ("-" 글머리표, "·" 하위 항목)
+  function textToHtml(text) {
+    let out = '', open = false;
+    String(text || '').split('\n').forEach(line => {
+      const t = line.trim();
+      if (!t) return;
+      const m = t.match(/^[-•*]\s*(.*)$/), s2 = t.match(/^[·ㆍ]\s*(.*)$/);
+      if (m || s2) {
+        if (!open) { out += '<ul>'; open = true; }
+        out += '<li' + (s2 ? ' class="sub"' : '') + '>' + escapeHtml((m || s2)[1]) + '</li>';
+      } else {
+        if (open) { out += '</ul>'; open = false; }
+        out += '<p>' + escapeHtml(t) + '</p>';
+      }
+    });
+    return out + (open ? '</ul>' : '');
+  }
+  function dealsTable(deals) {
+    if (!deals || !deals.length) return '';
+    return '<table class="pt"><thead><tr><th class="l">딜</th><th class="l">고객사</th><th class="l">단계</th><th class="l">담당</th><th>예상 수주일</th><th>확률</th><th>금액</th></tr></thead><tbody>'
+      + deals.map(d => '<tr><td class="l">' + escapeHtml(d.title) + '</td><td class="l">' + escapeHtml(d.customer) + '</td><td class="l">' + escapeHtml(d.stage) + '</td><td class="l">' + escapeHtml(d.owner) + '</td><td>'
+        + escapeHtml(d.expected_date ? shortDate(d.expected_date) : '-') + '</td><td>' + d.probability + '%</td><td>' + money(d.amount) + '</td></tr>').join('') + '</tbody></table>';
+  }
+  function docHtml(forWord) {
+    const st = rpSettings(), sn = rpEd.snapshot || { rows: [], deals: [] };
+    const today = new Date();
+    let h = '<div class="pd-head"><div class="pd-team">' + escapeHtml(st.team) + '</div><h1>' + escapeHtml(rpEd.title || '보고서') + '</h1>'
+      + '<table class="pd-meta"><tr><th>기준</th><td>' + escapeHtml(rpEd.period) + '</td><th>작성자</th><td>' + escapeHtml(rpEd.author || '-') + '</td><th>작성일</th><td>'
+      + today.getFullYear() + '. ' + (today.getMonth() + 1) + '. ' + today.getDate() + '.</td></tr></table></div>';
+    rpEd.sections.forEach((x, i) => {
+      h += '<h2>' + (i + 1) + '. ' + escapeHtml(x.title) + '</h2>' + textToHtml(x.text);
+      if (x.key === 'perf' && sn.rows.length) h += perfTable(sn.rows.slice().reverse().slice(0, 12), sn.base, false);
+      if (x.key === 'trend' && sn.rows.length) {
+        if (forWord) h += '<p class="pt-note">※ 매출 추이 그래프는 PDF 본에 들어 있어요.</p>';
+        else {
+          const tr = [
+            { name: '매출', kind: 'bar', values: sn.rows.map(r => r.revenue), highlightLast: true },
+            { name: '목표', kind: 'dash', values: sn.rows.map(r => r.target || null) },
+            { name: '3개월 평균', kind: 'line', values: sn.rows.map(r => r.ma3) }
+          ];
+          if (sn.rows.some(r => r.ly != null)) tr.push({ name: '전년 같은 달', kind: 'line', values: sn.rows.map(r => r.ly) });
+          h += '<div class="pd-chart">' + comboChart(sn.rows.map(r => r.label), tr, [], { width: 680, height: 230, highlightLast: true, values: false, title: '매출 추이' }) + '</div>';
+        }
+      }
+      if (x.key === 'pipeline') h += dealsTable(sn.deals);
+    });
+    if (st.footer) h += '<div class="pd-foot">' + escapeHtml(st.footer) + '</div>';
+    return h;
+  }
+  function renderDocPreview() { if (rpEd) $('rp-preview').innerHTML = docHtml(false); }
+
+  function docText() {
+    const st = rpSettings();
+    const L = ['[' + st.team + '] ' + rpEd.title, '기준: ' + rpEd.period + (rpEd.author ? ' · 작성자: ' + rpEd.author : ''), ''];
+    rpEd.sections.forEach((x, i) => { L.push((i + 1) + '. ' + x.title); L.push(String(x.text || '').trim()); L.push(''); });
+    return L.join('\n');
+  }
+  async function copyText(text, msg) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+    }
+    toast(msg);
+  }
+
+  $('rp-draft').addEventListener('click', () => {
+    if (rpEd && !confirmTwice($('rp-draft'), '고치던 초안이 바뀌어요. 한 번 더 누르세요', '보고서 초안 만들기')) return;
+    openReport(null);
+  });
+  function confirmTwice(btn, askText, normalText) {
+    if (btn.classList.contains('sure')) { btn.classList.remove('sure'); btn.textContent = normalText; return true; }
+    btn.classList.add('sure'); btn.textContent = askText;
+    setTimeout(() => { btn.classList.remove('sure'); btn.textContent = normalText; }, 4000);
+    return false;
+  }
+  $('rp-regen').addEventListener('click', () => {
+    if (!confirmTwice($('rp-regen'), '고친 문장이 사라져요. 한 번 더 누르세요', '숫자로 다시 쓰기')) return;
+    rpBase = rpEd.period || rpBase;
+    const keep = { id: rpEd.id, title: rpEd.title, author: rpEd.author };
+    openReport(null);
+    Object.assign(rpEd, keep);
+    $('rp-title').value = rpEd.title; $('rp-author').value = rpEd.author;
+    $('rp-delete').style.display = canEdit() && rpEd.id ? '' : 'none';
+    renderDocPreview();
+    renderReport();
+  });
+  $('rp-close').addEventListener('click', () => { $('rp-doc').style.display = 'none'; rpEd = null; });
+  $('rp-copy').addEventListener('click', () => copyText(docText(), '보고서 글을 복사했어요. 메일이나 메신저에 붙여 넣으면 돼요.'));
+  $('rp-ai').addEventListener('click', () => {
+    const sn = rpEd.snapshot || { rows: [] };
+    const tbl = sn.rows.map(r => r.label + ': 매출 ' + r.revenue + '원, 목표 ' + r.target + '원, 달성률 ' + pctTxt(r.rate) + ', 전월 대비 ' + chg(r.mom)).join('\n');
+    const text = '아래는 반도체 장비 영업팀의 매출 데이터와 자동으로 만든 보고서 초안입니다.\n'
+      + '사내 보고서 표준 양식(항목 순서와 제목)을 그대로 유지하면서 문장을 보고서체(개조식)로 다듬어 주세요.\n'
+      + '규칙: 숫자, 고객사 이름, 딜 이름은 바꾸지 말 것. 없는 사실을 만들지 말 것. 항목마다 3~5줄.\n\n'
+      + '[월별 실적]\n' + tbl + '\n\n[초안]\n' + docText();
+    copyText(text, '복사했어요. 회사에서 허용한 AI에만 붙여 넣어 주세요 (고객사 이름이 들어 있어요).');
+  });
+  $('rp-print').addEventListener('click', () => {
+    $('print-doc').innerHTML = '<div class="pd">' + docHtml(false) + '</div>';
+    const old = document.title;
+    document.title = rpEd.title || '보고서';
+    document.body.classList.add('printing');
+    setTimeout(() => {
+      window.print();
+      document.body.classList.remove('printing');
+      document.title = old;
+    }, 50);
+  });
+  $('rp-word').addEventListener('click', () => {
+    const css = 'body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:10.5pt;line-height:1.6;color:#111827}'
+      + 'h1{font-size:18pt;margin:4pt 0 8pt}h2{font-size:12.5pt;margin:14pt 0 4pt;color:#1e3a8a;border-left:4pt solid #2563eb;padding-left:6pt}'
+      + '.pd-team{font-size:9pt;color:#6b7280;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:6pt 0}'
+      + 'th{background:#eff6ff;border:1px solid #9ca3af;padding:4pt}td{border:1px solid #9ca3af;padding:4pt;text-align:right}td.l,th.l{text-align:left}'
+      + '.pd-meta th{background:#f3f4f6;width:60pt;text-align:left}.pd-meta td{text-align:left}li.sub{margin-left:18pt;color:#374151}.pt-note,.pd-foot{font-size:8.5pt;color:#6b7280}';
+    const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'
+      + escapeHtml(rpEd.title) + '</title><style>' + css + '</style></head><body>' + docHtml(true) + '</body></html>';
+    download((rpEd.title || '보고서') + '.doc', html, 'application/msword');
+  });
+  $('rp-save').addEventListener('click', async () => {
+    if (!rpEd) return;
+    if (!String(rpEd.title || '').trim()) { toast('보고서 제목을 넣어 주세요', true); return; }
+    const values = { title: String(rpEd.title).trim().slice(0, 120), author: String(rpEd.author || '').slice(0, 40), period: rpEd.period, sections: rpEd.sections, snapshot: rpEd.snapshot };
+    $('rp-save').disabled = true;
+    const res = rpEd.id ? await db.from('reports').update(values).eq('id', rpEd.id) : await db.from('reports').insert(values).select().single();
+    $('rp-save').disabled = false;
+    if (res.error) { toast('저장하지 못했어요: ' + errText(res.error), true); return; }
+    if (!rpEd.id && res.data) { rpEd.id = res.data.id; $('rp-delete').style.display = ''; $('rp-doc-title').textContent = '보고서 수정'; }
+    toast('보고서를 저장했어요');
+    await loadData();
+  });
+  $('rp-delete').addEventListener('click', async () => {
+    if (!rpEd || !rpEd.id) return;
+    if (!confirmTwice($('rp-delete'), '정말 삭제', '삭제')) return;
+    const { error } = await db.from('reports').delete().eq('id', rpEd.id);
+    if (error) { toast('삭제하지 못했어요: ' + errText(error), true); return; }
+    toast('보고서를 삭제했어요');
+    $('rp-doc').style.display = 'none'; rpEd = null;
+    await loadData();
+  });
+  $('rp-list').addEventListener('click', e => {
+    const b = e.target.closest('[data-open-report]');
+    if (!b) return;
+    const r = (data.reports || []).find(x => String(x.id) === b.dataset.openReport);
+    if (r) openReport(r);
+  });
+
+  // ── 표준 양식 설정 화면 ──
+  function renderSettingsRows() {
+    const n = rpEditSettings.sections.length;
+    $('rs-sections').innerHTML = rpEditSettings.sections.map((x, i) => '<div class="rs-row"><label class="doc-check"><input type="checkbox" data-rs-on="' + i + '"' + (x.on ? ' checked' : '') + '></label>'
+      + '<input data-rs-title="' + i + '" value="' + escapeHtml(x.title) + '">'
+      + '<button class="x" type="button" data-rs-up="' + i + '"' + (i === 0 ? ' disabled' : '') + ' title="위로">↑</button>'
+      + '<button class="x" type="button" data-rs-down="' + i + '"' + (i === n - 1 ? ' disabled' : '') + ' title="아래로">↓</button></div>').join('');
+  }
+  $('rp-settings-btn').addEventListener('click', () => {
+    if (!rpReady) { toast('관리자가 새 설정 SQL(app-setup.sql)을 먼저 실행해야 해요', true); return; }
+    const st = rpSettings();
+    rpEditSettings = JSON.parse(JSON.stringify(st));
+    $('rs-team').value = st.team; $('rs-title').value = st.titleFmt; $('rs-footer').value = st.footer;
+    renderSettingsRows();
+    $('rp-settings').style.display = 'block';
+    $('rp-settings').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('rs-cancel').addEventListener('click', () => { $('rp-settings').style.display = 'none'; rpEditSettings = null; });
+  $('rp-settings').addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.rsTitle != null) rpEditSettings.sections[Number(t.dataset.rsTitle)].title = t.value;
+    if (t.dataset.rsOn != null) rpEditSettings.sections[Number(t.dataset.rsOn)].on = t.checked;
+  });
+  $('rp-settings').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || !rpEditSettings) return;
+    const L = rpEditSettings.sections;
+    const mv = (i, j) => { const x = L[i]; L[i] = L[j]; L[j] = x; renderSettingsRows(); };
+    if (b.dataset.rsUp != null) mv(Number(b.dataset.rsUp), Number(b.dataset.rsUp) - 1);
+    if (b.dataset.rsDown != null) mv(Number(b.dataset.rsDown), Number(b.dataset.rsDown) + 1);
+  });
+  $('rp-settings').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!rpEditSettings) return;
+    const secs = rpEditSettings.sections.map(x => ({ key: x.key, title: String(x.title || '').trim().slice(0, 30) || RP_SECTIONS.find(d => d.key === x.key).title, on: !!x.on }));
+    if (!secs.some(x => x.on)) { toast('항목을 하나 이상 켜 주세요', true); return; }
+    const values = { id: 1, team_name: $('rs-team').value.trim().slice(0, 40), title_format: $('rs-title').value.trim().slice(0, 80) || '{월} 영업 실적 보고', footer: $('rs-footer').value.trim().slice(0, 120), sections: secs };
+    $('rs-save').disabled = true;
+    const { error } = await db.from('report_settings').upsert(values, { onConflict: 'id' });
+    $('rs-save').disabled = false;
+    if (error) { toast('저장하지 못했어요: ' + errText(error), true); return; }
+    toast('표준 양식을 저장했어요. 새로 만드는 초안부터 적용돼요.');
+    $('rp-settings').style.display = 'none'; rpEditSettings = null;
+    await loadData();
+  });
+
   // ── 데이터 불러오기 ──
   async function loadData(fromEdit) {
     try {
-      const [m, p, r, d, n, a, dd, cc] = await Promise.all([
+      const [m, p, r, d, n, a, dd, cc, rp, rs] = await Promise.all([
         db.from('sales_monthly').select('*').order('sort_order', { ascending: true }),
         db.from('sales_pipeline').select('*').order('sort_order', { ascending: true }),
         db.from('sales_rank').select('*'),
@@ -2319,7 +3055,9 @@
         db.from('meeting_notes').select('*').order('meeting_date', { ascending: false }).order('id', { ascending: false }),
         db.from('meeting_actions').select('*').order('id', { ascending: true }),
         db.from('deal_docs').select('*'),
-        db.from('custom_charts').select('*')
+        db.from('custom_charts').select('*'),
+        db.from('reports').select('*').order('updated_at', { ascending: false }),
+        db.from('report_settings').select('*')
       ]);
       const err = m.error || p.error || r.error;
       if (err) throw err;
@@ -2327,13 +3065,22 @@
       if (extraErr) toast('딜/회의록을 불러오지 못했어요. 새 설정 SQL을 실행했는지 확인해 주세요.', true);
       data = {
         monthly: m.data || [], pipeline: p.data || [], rank: r.data || [],
-        deals: d.data || [], notes: n.data || [], actions: a.data || [], docs: dd.data || [], charts: cc.data || []
+        deals: d.data || [], notes: n.data || [], actions: a.data || [], docs: dd.data || [], charts: cc.data || [],
+        reports: rp.data || [], rpSettings: (rs.data || [])[0] || null
       };
+      // 보고서 표는 새 설정 SQL을 실행해야 생김. 없어도 분석과 초안은 동작
+      rpReady = !rp.error && !rs.error;
+      if (rpReady && !rpChannel) {
+        rpChannel = db.channel('report-changes');
+        ['reports', 'report_settings'].forEach(t => rpChannel.on('postgres_changes', { event: '*', schema: 'public', table: t }, () => onRemoteChange(t)));
+        rpChannel.subscribe();
+      }
       buildDocsMap();
       drawDashboard();
       renderCharts();
       renderDealViews();
       renderMeeting();
+      renderReport();
       // 수정 화면: 내가 고치던 줄이 있으면 덮어쓰지 않고 안내만 띄움
       if (canEdit()) {
         if (fromEdit === true || !hasDirty()) renderEdit();
@@ -2353,7 +3100,7 @@
     if (v === 'members' && me.role !== 'admin') v = 'dash';
     view = v;
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === v));
-    ['dash', 'deals', 'charts', 'meeting', 'edit', 'members'].forEach(k => {
+    ['dash', 'deals', 'charts', 'report', 'meeting', 'edit', 'members'].forEach(k => {
       $('view-' + k).style.display = v === k ? 'block' : 'none';
     });
   }
@@ -2438,6 +3185,7 @@
 
   async function logout() {
     if (channel) { db.removeChannel(channel); channel = null; }
+    if (rpChannel) { db.removeChannel(rpChannel); rpChannel = null; }
     await db.auth.signOut();
     me = null; members = []; view = 'dash';
     document.body.classList.remove('can-edit');
